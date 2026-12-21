@@ -1,0 +1,24 @@
+{
+  "Guitar": [
+    { "id": "g1", "title": "Tune and posture", "description": "Tune every string and practice a comfortable seated posture.", "minutes": 5 },
+    { "id": "g2", "title": "Down-strum rhythm", "description": "Practice steady down-strums over four-beat counts.", "minutes": 5 },
+    { "id": "g3", "title": "G major chord shape", "description": "Place the G chord slowly, checking that every finger presses clearly.", "minutes": 5 },
+    { "id": "g4", "title": "Chord change drill", "description": "Move slowly between G and C major, then add a relaxed strumming pattern.", "minutes": 5 }
+  ],
+  "Coding": [
+    { "id": "c1", "title": "Variables and values", "description": "Create a few variables and predict how each value will be used.", "minutes": 5 },
+    { "id": "c2", "title": "Conditional thinking", "description": "Write an if/else decision for a simple real-world choice.", "minutes": 5 },
+    { "id": "c3", "title": "Loops", "description": "Print a sequence using a loop, then adjust its start and end.", "minutes": 5 },
+    { "id": "c4", "title": "Small page build", "description": "Combine variables and conditions in a tiny HTML/JavaScript page.", "minutes": 5 }
+  ],
+  "Soccer": [
+    { "id": "s1", "title": "Ball familiarity", "description": "Juggle or move the ball lightly with both feet.", "minutes": 5 },
+    { "id": "s2", "title": "Inside-foot passes", "description": "Pass back and forth against a wall or partner.", "minutes": 10 },
+    { "id": "s3", "title": "Ball control", "description": "Dribble in short straight lines and around simple markers.", "minutes": 5 }
+  ],
+  "Drawing": [
+    { "id": "d1", "title": "Contour warm-up", "description": "Draw simple objects without lifting the pencil.", "minutes": 5 },
+    { "id": "d2", "title": "Shape breakdown", "description": "Reduce one object to circles, lines, and basic forms.", "minutes": 5 },
+    { "id": "d3", "title": "Light and shadow", "description": "Add three values to show the object's main shadows.", "minutes": 10 }
+  ]
+}
