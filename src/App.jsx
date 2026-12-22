@@ -19,6 +19,75 @@ const defaultProfile = {
   budget: 'Free'
 }
 
+const taskReferences = {
+  'tune and posture': [
+    { label: 'YouTube', url: 'https://www.youtube.com/results?search_query=guitar+tuning+and+posture+beginner' },
+    { label: 'Google', url: 'https://www.google.com/search?q=guitar+tuning+and+posture+beginner' }
+  ],
+  'down-strum rhythm': [
+    { label: 'YouTube', url: 'https://www.youtube.com/results?search_query=beginner+guitar+down+strum+rhythm' },
+    { label: 'Google', url: 'https://www.google.com/search?q=beginner+guitar+down+strum+rhythm' }
+  ],
+  'g major chord shape': [
+    { label: 'YouTube', url: 'https://www.youtube.com/results?search_query=beginner+guitar+G+major+chord+shape' },
+    { label: 'Google', url: 'https://www.google.com/search?q=beginner+guitar+G+major+chord+shape' }
+  ],
+  'chord change drill': [
+    { label: 'YouTube', url: 'https://www.youtube.com/results?search_query=guitar+G+to+C+chord+change+drill' },
+    { label: 'Google', url: 'https://www.google.com/search?q=guitar+G+to+C+chord+change+drill' }
+  ],
+  'variables and values': [
+    { label: 'MDN', url: 'https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Variables' },
+    { label: 'YouTube', url: 'https://www.youtube.com/results?search_query=javascript+variables+and+values+beginner' }
+  ],
+  'conditional thinking': [
+    { label: 'MDN', url: 'https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Conditionals' },
+    { label: 'YouTube', url: 'https://www.youtube.com/results?search_query=javascript+if+else+conditional+thinking+beginner' }
+  ],
+  'loops': [
+    { label: 'MDN', url: 'https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Loops' },
+    { label: 'YouTube', url: 'https://www.youtube.com/results?search_query=javascript+loops+beginner' }
+  ],
+  'small page build': [
+    { label: 'MDN', url: 'https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting' },
+    { label: 'YouTube', url: 'https://www.youtube.com/results?search_query=build+a+small+HTML+CSS+JavaScript+page+beginner' }
+  ],
+  'ball familiarity': [
+    { label: 'YouTube', url: 'https://www.youtube.com/results?search_query=soccer+ball+familiarity+ball+control+beginner' },
+    { label: 'Google', url: 'https://www.google.com/search?q=soccer+ball+familiarity+ball+control+beginner' }
+  ],
+  'inside-foot passes': [
+    { label: 'YouTube', url: 'https://www.youtube.com/results?search_query=soccer+inside+foot+passing+beginner' },
+    { label: 'Google', url: 'https://www.google.com/search?q=soccer+inside+foot+passing+beginner' }
+  ],
+  'ball control': [
+    { label: 'YouTube', url: 'https://www.youtube.com/results?search_query=soccer+ball+control+dribbling+beginner' },
+    { label: 'Google', url: 'https://www.google.com/search?q=soccer+ball+control+dribbling+beginner' }
+  ],
+  'contour warm-up': [
+    { label: 'YouTube', url: 'https://www.youtube.com/results?search_query=drawing+contour+line+warm+up+beginner' },
+    { label: 'Google', url: 'https://www.google.com/search?q=drawing+contour+line+warm+up+beginner' }
+  ],
+  'shape breakdown': [
+    { label: 'YouTube', url: 'https://www.youtube.com/results?search_query=drawing+break+objects+into+basic+shapes+beginner' },
+    { label: 'Google', url: 'https://www.google.com/search?q=drawing+break+objects+into+basic+shapes+beginner' }
+  ],
+  'light and shadow': [
+    { label: 'YouTube', url: 'https://www.youtube.com/results?search_query=drawing+light+and+shadow+three+values+beginner' },
+    { label: 'Google', url: 'https://www.google.com/search?q=drawing+light+and+shadow+three+values+beginner' }
+  ]
+}
+
+function getTaskReferences(task, skill = '') {
+  const key = task.title.trim().toLowerCase()
+  if (taskReferences[key]) return taskReferences[key]
+  const query = encodeURIComponent(`${task.title} ${skill} lesson beginner`)
+  return [
+    { label: 'YouTube', url: `https://www.youtube.com/results?search_query=${query}` },
+    { label: 'Google', url: `https://www.google.com/search?q=${query}` }
+  ]
+}
+
 function loadState() {
   try {
     return JSON.parse(localStorage.getItem(STORAGE_KEY)) || null
@@ -224,7 +293,6 @@ export default function App() {
   }
 
   const progress = roadmap.length ? Math.round((completed.length / roadmap.length) * 100) : 0
-  const selectedTask = roadmap.find(task => task.id === selectedTaskId) || roadmap[0]
   const plannedMinutes = roadmap.reduce((total, task) => total + Number(task.minutes || 0), 0)
   const weekDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
   const planCoachNote = reflection
@@ -401,6 +469,29 @@ export default function App() {
                         <h3>{task.title}</h3><p>{task.description}</p>
                       </button>
                       <span className="minutes">{task.minutes} min</span>
+                      <p className="task-success"><strong>Success check:</strong> Complete the exercise steadily and note any difficult step.</p>
+                      <div className="task-references" aria-label={`References for ${task.title}`}>
+                        <span>Learn:</span>
+                        {getTaskReferences(task, profile.skill).map(reference => (
+                          <a key={`${task.id}-${reference.label}`} href={reference.url} target="_blank" rel="noopener noreferrer">
+                            {reference.label} ↗
+                          </a>
+                        ))}
+                      </div>
+                      <div className="task-card-actions">
+                        <button
+                          type="button"
+                          className={`task-complete ${completed.includes(task.id) ? 'active' : ''}`}
+                          onClick={() => toggleTask(task.id)}
+                        >
+                          {completed.includes(task.id) ? 'Mark incomplete' : 'Complete task'}
+                        </button>
+                        <div className="task-ratings" aria-label={`Difficulty rating for ${task.title}`}>
+                          {['too easy', 'just right', 'too hard'].map(rating => (
+                            <button key={rating} type="button" className={taskRatings[task.id] === rating ? 'rating active' : 'rating'} onClick={() => rateTask(task.id, rating)}>{rating}</button>
+                          ))}
+                        </div>
+                      </div>
                     </article>
                   ))}
                 </div>
@@ -424,24 +515,6 @@ export default function App() {
               </ul>
             </aside>
           </div>
-
-          {selectedTask && (
-            <section className="task-detail">
-              <div>
-                <span className="eyebrow">TASK DETAILS</span>
-                <h2>{selectedTask.title}</h2>
-                <p>{selectedTask.description}</p>
-                <p><strong>Success check:</strong> Complete the exercise steadily and note any difficult step.</p>
-              </div>
-              <div className="task-detail-actions">
-                <button className="primary" onClick={() => toggleTask(selectedTask.id)}>{completed.includes(selectedTask.id) ? 'Mark incomplete' : 'Complete task'}</button>
-                {['too easy', 'just right', 'too hard'].map(rating => (
-                  <button key={rating} className={taskRatings[selectedTask.id] === rating ? 'rating active' : 'rating'} onClick={() => rateTask(selectedTask.id, rating)}>{rating}</button>
-                ))}
-              </div>
-            </section>
-          )}
-
           </>
           )}
 
